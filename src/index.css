@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Variables générales dyal portfolio */
+:root {
+  font-family:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: #e2e8f0;
+  background-color: #020617;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Smooth scroll mli tclicki 3la Navbar */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Style général dyal page */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(14, 165, 233, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(99, 102, 241, 0.1),
+      transparent 30%
+    ),
+    #020617;
+
+  color: #e2e8f0;
+}
+
+/* Bach ma ykonch chi espace zayed */
+* {
+  box-sizing: border-box;
+}
+
+/* Style général dyal links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Images responsive */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Selection dyal texte */
+::selection {
+  background-color: #38bdf8;
+  color: #020617;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
