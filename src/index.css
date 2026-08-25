@@ -79,3 +79,79 @@ img {
 ::-webkit-scrollbar-thumb:hover {
   background: #475569;
 }
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  filter: blur(3px);
+
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease,
+    filter 600ms ease;
+}
+
+.reveal-up {
+  transform: translateY(24px);
+}
+
+.reveal-left {
+  transform: translateX(-24px);
+}
+
+.reveal-right {
+  transform: translateX(24px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(0, 0);
+}
+
+/* Cards professional hover */
+.portfolio-card {
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  border-color: #007acc;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.22);
+}
+
+/* Buttons professional hover */
+.portfolio-button {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.portfolio-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 122, 204, 0.18);
+}
+
+.portfolio-button:active {
+  transform: translateY(0);
+}
+
+/* Respect user accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .portfolio-card,
+  .portfolio-button {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

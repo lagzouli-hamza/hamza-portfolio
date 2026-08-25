@@ -8,6 +8,7 @@ type EducationItem = {
   subjects: string[];
   completed: boolean;
 };
+import Reveal from "../components/Reveal";
 
 const educationItems: EducationItem[] = [
   {
@@ -81,33 +82,11 @@ const certifications = [
 
 const Education = () => {
   return (
-    <section
-      id="education"
-      className="min-h-screen border-b border-[#303030] bg-[#1e1e1e]"
-    >
-        <div className="sticky top-0 z-40 bg-[#181818] shadow-md">
-
-      {/* Tab VS Code */}
-      <div className="flex h-11 items-center border-b border-[#303030] bg-[#181818]">
-        <div className="flex h-full items-center gap-2 border-r border-[#303030] bg-[#1e1e1e] px-5 font-mono text-sm text-slate-300">
-          <span className="font-bold text-sky-400">TSX</span>
-          <span>education.tsx</span>
-          <span className="ml-3 text-slate-500">×</span>
-        </div>
-      </div>
-
-      {/* Breadcrumb */}
-      <div className="flex h-9 items-center gap-2 border-b border-[#303030] px-5 font-mono text-xs text-slate-500">
-        <span>src</span>
-        <span>›</span>
-        <span>sections</span>
-        <span>›</span>
-        <span className="text-slate-300">education.tsx</span>
-      </div>
-      </div>
+    <div className="min-h-full bg-[#1e1e1e]">
+       
 
       {/* Content */}
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-12">
+      <Reveal className="mx-auto max-w-7xl px-6 py-20 lg:px-12">
         {/* Title */}
         <div className="mb-12">
           <p className="font-mono text-sm text-[#6a9955]">
@@ -463,8 +442,8 @@ const Education = () => {
             </p>
           </div>
         </div>
-      </div>
-    </section>
+      </Reveal>
+    </div>
   );
 };
 
