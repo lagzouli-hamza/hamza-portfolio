@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 import Sidebar from "./components/Sidebar";
 import EditorTabs from "./components/EditorTabs";
@@ -68,6 +69,7 @@ const editorFiles: EditorFile[] = [
 const App = () => {
   const [openFiles, setOpenFiles] = useState<FileId[]>(["home"]);
   const [activeFile, setActiveFile] = useState<FileId | null>("home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const openFile = (fileId: FileId) => {
     setOpenFiles((currentFiles) => {
@@ -79,6 +81,11 @@ const App = () => {
     });
 
     setActiveFile(fileId);
+  };
+
+  const openMobileFile = (fileId: FileId) => {
+    openFile(fileId);
+    setMobileMenuOpen(false);
   };
 
   const closeFile = (fileId: FileId) => {
@@ -116,9 +123,9 @@ const App = () => {
   const ActiveComponent = activeFileConfig?.component;
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#1e1e1e] text-slate-300">
-      {/* Sidebar */}
-      <div className="hidden md:block">
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-[#1e1e1e] text-slate-300">
+      {/* Desktop sidebar */}
+      <div className="hidden h-full shrink-0 md:block">
         <Sidebar
           files={editorFiles}
           activeFile={activeFile}
@@ -127,9 +134,63 @@ const App = () => {
         />
       </div>
 
-      {/* Main workspace */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {/* Tabs */}
+      {/* Mobile sidebar overlay */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-[100] md:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Fermer le menu"
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+          />
+
+          <div className="relative h-[100dvh] w-[85%] max-w-72 border-r border-[#3c3c3c] bg-[#181818] shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Fermer le menu"
+              className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded border border-[#3c3c3c] bg-[#252526] text-slate-400 hover:text-white"
+            >
+              <X size={17} />
+            </button>
+
+            <Sidebar
+              files={editorFiles}
+              activeFile={activeFile}
+              openFiles={openFiles}
+              onOpenFile={openMobileFile}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Workspace */}
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* Mobile top bar */}
+        <header className="flex h-12 shrink-0 items-center justify-between border-b border-[#303030] bg-[#181818] px-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Ouvrir l’explorateur"
+            className="flex h-8 w-8 items-center justify-center rounded border border-[#3c3c3c] bg-[#252526] text-slate-300"
+          >
+            <Menu size={18} />
+          </button>
+
+          <div className="min-w-0 px-3 text-center">
+            <p className="truncate font-mono text-xs text-slate-300">
+              {activeFileConfig?.name ?? "Hamza Portfolio"}
+            </p>
+
+            <p className="font-mono text-[9px] text-slate-600">
+              HAMZA-PORTFOLIO
+            </p>
+          </div>
+
+          <span className="h-8 w-8" />
+        </header>
+
+        {/* Editor tabs */}
         <EditorTabs
           files={editorFiles}
           openFiles={openFiles}
@@ -140,35 +201,31 @@ const App = () => {
 
         {/* Breadcrumb */}
         {activeFileConfig && (
-          <div className="flex h-9 shrink-0 items-center gap-2 border-b border-[#303030] bg-[#1e1e1e] px-5 font-mono text-xs text-slate-500">
+          <div className="flex h-8 shrink-0 items-center gap-1.5 overflow-hidden border-b border-[#303030] bg-[#1e1e1e] px-3 font-mono text-[10px] text-slate-500 sm:h-9 sm:gap-2 sm:px-5 sm:text-xs">
             <span>src</span>
             <span>›</span>
             <span>sections</span>
             <span>›</span>
 
-            <span className="text-slate-300">
+            <span className="min-w-0 truncate text-slate-300">
               {activeFileConfig.name}
             </span>
           </div>
         )}
 
-        {/* Editor */}
-        <main className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+        {/* Editor content */}
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
           {ActiveComponent ? (
             <ActiveComponent />
           ) : (
-            <div className="flex h-full items-center justify-center bg-[#1e1e1e]">
-              <div className="text-center">
-                <p className="select-none font-mono text-7xl font-bold text-[#252526]">
+            <div className="flex h-full items-center justify-center px-5 text-center">
+              <div>
+                <p className="select-none font-mono text-6xl font-bold text-[#252526]">
                   HL
                 </p>
 
-                <p className="mt-5 font-mono text-sm text-slate-600">
-                  Sélectionnez un fichier dans l’explorateur
-                </p>
-
-                <p className="mt-2 font-mono text-xs text-slate-700">
-                  Ctrl + P pour rechercher un fichier
+                <p className="mt-5 font-mono text-xs text-slate-600">
+                  Ouvrez un fichier depuis le menu
                 </p>
               </div>
             </div>
@@ -176,20 +233,13 @@ const App = () => {
         </main>
 
         {/* Status bar */}
-        <div className="flex h-6 shrink-0 items-center justify-between bg-[#007acc] px-4 font-mono text-[10px] text-white">
-          <div className="flex items-center gap-4">
+        <div className="flex h-6 shrink-0 items-center justify-between gap-2 bg-[#007acc] px-2 font-mono text-[9px] text-white sm:px-4 sm:text-[10px]">
+          <div className="flex items-center gap-2 sm:gap-4">
             <span>main*</span>
             <span>✓ 0 errors</span>
-            <span className="hidden sm:inline">⚠ 0 warnings</span>
           </div>
 
-          <div className="flex items-center gap-4">
-            {activeFileConfig && (
-              <span className="hidden sm:inline">
-                {activeFileConfig.name}
-              </span>
-            )}
-
+          <div className="flex items-center gap-2 sm:gap-4">
             <span>UTF-8</span>
             <span className="hidden sm:inline">
               TypeScript React

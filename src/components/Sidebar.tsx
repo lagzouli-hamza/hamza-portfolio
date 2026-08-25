@@ -25,7 +25,7 @@ const Sidebar = ({
 }: SidebarProps) => {
   const [isProjectOpen, setIsProjectOpen] = useState(true);
   return (
-    <aside className="flex h-screen w-72 shrink-0 flex-col border-r border-[#303030] bg-[#181818]">
+    <aside className="flex h-full w-72 shrink-0 flex-col border-r border-[#303030] bg-[#181818]">
       {/* Profile */}
       <div className="border-b border-[#303030] px-4 py-5">
         <h1 className="text-lg font-bold text-white">

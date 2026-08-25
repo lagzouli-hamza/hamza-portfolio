@@ -20,7 +20,7 @@ const Hero = () => {
       
 
       {/* Main content */}
-      <div className="mx-auto grid min-h-[calc(100vh-80px)] max-w-7xl items-center gap-14 px-6 py-16 lg:grid-cols-2 lg:px-12">
+      <div className="mx-auto grid min-h-full max-w-7xl items-center gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:px-12 lg:py-16">
         {/* Left content */}
         <Reveal direction="left">
           <div>
@@ -226,7 +226,7 @@ const Hero = () => {
               <img
                 src={profileImage}
                 alt={personalInfo.name}
-                className="h-[400px] w-full object-cover object-[center_8%] transition duration-700 ease-out group-hover:scale-[1.03]"
+                className="h-[300px] w-full object-cover object-[center_8%] transition duration-700 sm:h-[400px] group-hover:scale-[1.03]"
               />
 
               {/* Availability */}

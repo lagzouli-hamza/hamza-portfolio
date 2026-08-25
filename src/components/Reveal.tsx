@@ -34,14 +34,22 @@ const Reveal = ({
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -60px 0px",
+        threshold: 0,
+        rootMargin: "0px",
       },
     );
 
     observer.observe(element);
 
-    return () => observer.disconnect();
+    // Sécurité: affiche le contenu même si l'observer échoue
+    const fallbackTimer = window.setTimeout(() => {
+      setIsVisible(true);
+    }, 500);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallbackTimer);
+    };
   }, []);
 
   return (

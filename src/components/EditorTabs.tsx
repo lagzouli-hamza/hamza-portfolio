@@ -21,7 +21,7 @@ const EditorTabs = ({
     .filter((file): file is EditorFile => Boolean(file));
 
   return (
-    <div className="flex h-11 min-w-0 overflow-x-auto border-b border-[#303030] bg-[#181818] md:overflow-x-hidden">
+    <div className="flex h-11 min-w-0 shrink-0 overflow-hidden border-b border-[#303030] bg-[#181818]">
       {openedFiles.map((file) => {
         const isActive = activeFile === file.id;
 
@@ -35,11 +35,13 @@ const EditorTabs = ({
                 onClose(file.id);
               }
             }}
-            className={`group relative flex h-full min-w-[125px] shrink-0 items-center gap-2 border-r border-[#303030] px-3 font-mono text-xs transition md:min-w-0 md:max-w-[170px] md:flex-1 ${
-              isActive
-                ? "bg-[#1e1e1e] text-white"
-                : "bg-[#181818] text-slate-500 hover:bg-[#252526] hover:text-slate-300"
-            }`}
+            className={`group relative h-full min-w-0 flex-1 items-center gap-2 border-r border-[#303030] px-3 font-mono text-xs transition md:max-w-[170px] ${
+  isActive ? "flex" : "hidden md:flex"
+} ${
+  isActive
+    ? "bg-[#1e1e1e] text-white"
+    : "bg-[#181818] text-slate-500 hover:bg-[#252526] hover:text-slate-300"
+}`}
           >
             {isActive && (
               <span className="absolute inset-x-0 top-0 h-[2px] bg-[#007acc]" />

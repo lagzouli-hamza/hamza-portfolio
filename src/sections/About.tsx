@@ -25,7 +25,7 @@ const About = () => {
     <div className="min-h-full bg-[#1e1e1e]">
        
       {/* Content */}
-      <Reveal className="mx-auto max-w-7xl px-6 py-20 lg:px-12">
+      <Reveal className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-12 lg:py-16">
         {/* Section title */}
         <div className="mb-12">
           <p className="font-mono text-sm text-[#6a9955]">
