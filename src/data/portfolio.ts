@@ -3,6 +3,8 @@ export const personalInfo = {
   title: "Développeur Full Stack Java, Spring Boot & React",
   location: "Tanger, Maroc",
   email: "lagzoulihamza41@gmail.com",
+  github: "https://github.com/lagzouli-hamza",
+  linkedin: "https://www.linkedin.com/in/hamza-lagzouli/",
   description:
     "Titulaire d’une Licence en Génie Informatique, je développe des applications web Full Stack avec Java, Spring Boot, React et MySQL. Je possède également une expérience en administration de serveurs, réseaux et automatisation des tâches.",
 };

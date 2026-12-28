@@ -6,6 +6,7 @@ type Project = {
   description: string;
   features: string[];
   technologies: string[];
+  architecture: { label: string; detail: string }[];
   status: "Terminé" | "En développement";
   image?: string;
   github?: string;
@@ -38,6 +39,11 @@ const projects: Project[] = [
       "JWT",
     ],
     status: "Terminé",
+    architecture: [
+      { label: "Interface", detail: "React · Vite" },
+      { label: "API sécurisée", detail: "Spring Boot · Security · JWT" },
+      { label: "Base de données", detail: "MySQL" },
+    ],
     image: "/projects/sgme.png",
     github: "",
     demo: "",
@@ -64,6 +70,11 @@ const projects: Project[] = [
       "Automatisation",
     ],
     status: "Terminé",
+    architecture: [
+      { label: "Tâches répétitives", detail: "Données à traiter" },
+      { label: "Scripts", detail: "JavaScript · iMacros" },
+      { label: "Outils internes", detail: "HTML · CSS" },
+    ],
     image: "/projects/automation.png",
     github: "",
     demo: "",
@@ -84,6 +95,11 @@ const projects: Project[] = [
     ],
     technologies: ["Node.js", "Express", "MySQL", "JavaScript", "REST API"],
     status: "En développement",
+    architecture: [
+      { label: "Budget et préférences", detail: "Saisie utilisateur" },
+      { label: "API REST", detail: "Node.js · Express" },
+      { label: "Base de données", detail: "MySQL" },
+    ],
     image: "/projects/food-budget.png",
     github: "",
     demo: "",
@@ -195,23 +211,32 @@ const Projects = () => {
                     ) : null}
 
                     <div
-                      className={`flex h-64 items-center justify-center bg-[#1e1e1e] p-6 text-center ${
+                      className={`flex min-h-64 items-center justify-center bg-[#1e1e1e] p-5 ${
                         project.image ? "hidden" : ""
                       }`}
                     >
-                      <div>
-                        <p className="font-mono text-4xl text-[#007acc]">
-                          {String(projectIndex + 1).padStart(2, "0")}
-                        </p>
+                      {/* Architecture shown until a screenshot is added */}
+                      <ol className="w-full max-w-xs font-mono">
+                        {project.architecture.map((step, stepIndex) => (
+                          <li key={step.label}>
+                            {stepIndex > 0 && (
+                              <span
+                                aria-hidden="true"
+                                className="mx-auto block h-5 w-px bg-[#007acc]"
+                              />
+                            )}
 
-                        <p className="mt-4 font-mono text-sm text-slate-500">
-                          Project preview not found
-                        </p>
-
-                        <p className="mt-1 font-mono text-xs text-slate-600">
-                          Add image to public/projects
-                        </p>
-                      </div>
+                            <div className="border border-[#3c3c3c] bg-[#252526] px-4 py-2.5 text-center">
+                              <p className="text-sm text-white">
+                                {step.label}
+                              </p>
+                              <p className="mt-0.5 text-xs text-sky-400">
+                                {step.detail}
+                              </p>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
                     </div>
                   </div>
                 </div>

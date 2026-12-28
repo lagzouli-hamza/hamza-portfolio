@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, SquareTerminal, X } from "lucide-react";
 
 import Sidebar from "./components/Sidebar";
 import EditorTabs from "./components/EditorTabs";
+import CommandPalette from "./components/CommandPalette";
+import TerminalPanel from "./components/TerminalPanel";
 
 import Hero from "./sections/Hero";
 import About from "./sections/About";
@@ -84,6 +86,8 @@ const App = () => {
     () => getFileFromHash() ?? "home",
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
 
   const openFile = (fileId: FileId) => {
     setOpenFiles((currentFiles) => {
@@ -110,6 +114,23 @@ const App = () => {
     window.addEventListener("hashchange", handleHashChange);
 
     return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  // Ctrl+K / Cmd+K opens the command palette
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === "k"
+      ) {
+        event.preventDefault();
+        setPaletteOpen((current) => !current);
+      }
+    };
+
+    window.addEventListener("keydown", handleShortcut);
+
+    return () => window.removeEventListener("keydown", handleShortcut);
   }, []);
 
   // Keep the URL in sync with the active file
@@ -224,7 +245,14 @@ const App = () => {
             </p>
           </div>
 
-          <span className="h-8 w-8" />
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="Rechercher"
+            className="flex h-8 w-8 items-center justify-center rounded border border-[#3c3c3c] bg-[#252526] text-slate-300"
+          >
+            <Search size={16} />
+          </button>
         </header>
 
         {/* Editor tabs */}
@@ -247,6 +275,16 @@ const App = () => {
             <span className="min-w-0 truncate text-slate-300">
               {activeFileConfig.name}
             </span>
+
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              className="ml-auto hidden items-center gap-2 rounded border border-[#3c3c3c] bg-[#252526] px-3 py-1 text-slate-400 hover:border-[#007acc] hover:text-white md:flex"
+            >
+              <Search size={13} />
+              Rechercher
+              <kbd className="text-slate-500">Ctrl K</kbd>
+            </button>
           </div>
         )}
 
@@ -269,6 +307,14 @@ const App = () => {
           )}
         </main>
 
+        {terminalOpen && (
+          <TerminalPanel
+            files={editorFiles}
+            onOpenFile={openFile}
+            onClose={() => setTerminalOpen(false)}
+          />
+        )}
+
         {/* Status bar */}
         <div className="flex h-6 shrink-0 items-center justify-between gap-2 bg-[#007acc] px-2 font-mono text-[9px] text-white sm:px-4 sm:text-[10px]">
           <div className="flex items-center gap-2 sm:gap-4">
@@ -277,13 +323,31 @@ const App = () => {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-4">
-            <span>UTF-8</span>
+            <button
+              type="button"
+              onClick={() => setTerminalOpen((current) => !current)}
+              aria-expanded={terminalOpen}
+              className="flex h-6 items-center gap-1.5 px-2 font-semibold hover:bg-white/20"
+            >
+              <SquareTerminal size={12} />
+              Terminal
+            </button>
+            <span className="hidden sm:inline">UTF-8</span>
             <span className="hidden sm:inline">
               TypeScript React
             </span>
           </div>
         </div>
       </div>
+
+      {paletteOpen && (
+        <CommandPalette
+          files={editorFiles}
+          onOpenFile={openFile}
+          onOpenTerminal={() => setTerminalOpen(true)}
+          onClose={() => setPaletteOpen(false)}
+        />
+      )}
     </div>
   );
 };
