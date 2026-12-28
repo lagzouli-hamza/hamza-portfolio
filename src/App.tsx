@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import Sidebar from "./components/Sidebar";
@@ -66,9 +66,23 @@ const editorFiles: EditorFile[] = [
   },
 ];
 
+const getFileFromHash = (): FileId | null => {
+  const hash = window.location.hash.slice(1) || "home";
+
+  return editorFiles.find((file) => file.id === hash)?.id ?? null;
+};
+
 const App = () => {
-  const [openFiles, setOpenFiles] = useState<FileId[]>(["home"]);
-  const [activeFile, setActiveFile] = useState<FileId | null>("home");
+  const [openFiles, setOpenFiles] = useState<FileId[]>(() => {
+    const initialFile = getFileFromHash();
+
+    return initialFile && initialFile !== "home"
+      ? ["home", initialFile]
+      : ["home"];
+  });
+  const [activeFile, setActiveFile] = useState<FileId | null>(
+    () => getFileFromHash() ?? "home",
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const openFile = (fileId: FileId) => {
@@ -82,6 +96,29 @@ const App = () => {
 
     setActiveFile(fileId);
   };
+
+  // Open the matching file when a "#section" link is clicked
+  useEffect(() => {
+    const handleHashChange = () => {
+      const fileId = getFileFromHash();
+
+      if (fileId) {
+        openFile(fileId);
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  // Keep the URL in sync with the active file
+  useEffect(() => {
+    const { pathname, search } = window.location;
+    const hash = activeFile && activeFile !== "home" ? `#${activeFile}` : "";
+
+    window.history.replaceState(null, "", `${pathname}${search}${hash}`);
+  }, [activeFile]);
 
   const openMobileFile = (fileId: FileId) => {
     openFile(fileId);
